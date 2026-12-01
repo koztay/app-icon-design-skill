@@ -29,6 +29,10 @@ Three sets, with different jobs:
 | Benchmarks | `--name` | Sets the level of craft you must reach | Six to ten apps that lead the *wider* category in design and reach, whatever their size. Add any the user admires. |
 | Chart | `--chart` | Shows the category at large | Optional. Useful when the shelf is thin or the app has no clear competitors. |
 
+Include three or four **well-designed but lesser-known** apps among the benchmarks (for video: Infuse, Channels,
+Kodi, Mubi rather than only the giants). They are the controls of the blind review: what a professional icon
+without fame scores.
+
 Benchmarks are deliberately not the direct competitors. A niche shelf is often uniformly weak, and matching it
 produces another weak icon. The benchmarks answer "what does excellent look like for an app of this kind".
 

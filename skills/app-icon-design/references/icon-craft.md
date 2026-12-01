@@ -62,6 +62,10 @@ category cue is wanted, it must be the geometry of the mark itself, with nothing
 - **One hero hue.** Plus black, white or one neutral. A second hue only when it is the idea.
 - **Extremes read best.** Grounds that are truly dark (OKLab L below 0.25), truly light (above 0.9) or strongly
   saturated. Mid-light, low-chroma grounds look muddy beside real icons; the audit flags them.
+- **Metallic gradients are the stock look.** A gold, chrome or glass gradient on a dark ground is what templates
+  and image models produce by default, and reviewers name it as the giveaway every time. The benchmarks use flat or
+  nearly flat saturated colour (a red, a blue) and get depth from one fold or shadow. Treat gold as a *colour*
+  (a flat amber-yellow), not as a *metal*, unless a flat version has already lost on the peer sheet.
 - **Gold, bronze and brown are hard.** Yellow darkens into olive and mud. Keep golds between roughly `#FFE9A8`
   (highlight), `#F2B93F` (body) and `#8F5E14` (shade), and never let the shade drift green. Dark-on-yellow marks
   need near-black darks (below `#2A1F12`), not mid-browns.

@@ -163,20 +163,28 @@ Your own eye is biased toward your own intent. Before showing the user, get an i
   prompt in `references/review-loop.md` §3. It must not see your concepts' names, the key file or this conversation.
 - Without one: do the cold-read version in the same section.
 
-The blind sheet contains benchmarks only, so fetch at least ten. **This is a gate, not advice.** A candidate passes
-only when the reviewer (a) does not list it as amateur, unfinished or "not made by a professional design team",
-(b) does not rank it in the bottom third, and (c) guesses a purpose inside the app's wider category from the mark
-alone, and (d) does not read the mark as a letter other than the app's initial (a ring is an O). Reviewers rank famous brands first whatever they are told, so a place in the middle of that sheet is the
-realistic ceiling for an unknown icon; do not demand more, and do not accept less. Failing (c) means the concept
-has no visible reason: that is a concept failure, not a finish failure. The audit measures defects, not quality. A failed candidate gets one repair round; if it fails again the concept is dead and you go
+Reviewers rank famous brands first and single out whatever they do not recognise, so an absolute place means
+nothing: a real, well-made but lesser-known icon lands near the bottom of a sheet of giants. Each blind sheet
+therefore carries controls, named in its key file: **pro controls** (the least-famous benchmarks; fetch three or
+four well-designed, lesser-known apps for this) and **shelf controls** (ordinary competitors). Read the candidate
+against them. It passes when:
+
+- (a) it ranks above every shelf control;
+- (b) it ranks at or above the lowest pro control, or within one place of it;
+- (c) it is not listed as amateur, unless a pro control is listed too (then the listing is noise);
+- (d) its purpose is not confidently misread as another category, and it does not read as a letter other than the
+  app's initial (a ring is an O). A missing category guess is not a failure: most benchmarks would not pass that.
+
+If the pro controls themselves rank below the shelf controls, the review is unusable: say so and re-run it once
+with another seed. **The gate decides what you recommend, not what the user may see**: always show the best two or
+three with the reviewer's words, marked passed or failed. The audit measures defects, not quality. A failed candidate gets one repair round; if it fails again the concept is dead and you go
 back to step 3 for a different idea, not a different finish. Fix what the review names (it is nearly always right
 about weaknesses, even when its proposed fix is not), then re-run step 5.
 
 ### 7. Show the user
 
-Only candidates that passed the gate are presented as candidates. If none passed, say so in the first sentence,
-show the best failure labelled as a failure with the reviewer's words, and propose the next move (new concepts, or
-a human designer for the final art). Never present failed work as options to choose from.
+Recommend only candidates that passed the gate. If none passed, say so in the first sentence, still show the best
+two or three with the reviewer's words and the control results, and propose the next move.
 
 Show the peer, shelf and home sheets, not isolated 1024 px renders, with one or two lines per concept (idea, why it
 fits this app and this shelf, one honest risk) and your recommendation. Include the category analysis in two or three

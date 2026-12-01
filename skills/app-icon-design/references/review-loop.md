@@ -60,23 +60,26 @@ yours; do not let it read the key.
 >    see, what letter or object it reads as, what the app seems to be for, two concrete weaknesses, and the one
 >    change that would most improve it.
 > 4. On a phone Home Screen, which three would your eye go to first?
-> 5. Which numbers were most likely not made by a professional design team (clip-art props, decoration stuck onto
->    a letter, repeated small parts, default-looking gradients)? Name them even if they are neatly drawn.
+> 5. Are there any that were most likely not made by a professional design team (clip-art props, decoration stuck
+>    onto a letter, repeated small parts, default-looking gradients)? There may be none or several.
 > Be blunt; flattery is useless here.
 
 Run reviews for different candidates in parallel. Then open the key and read the result:
 
+Read the result against the controls in the key file, never as an absolute place:
+
 | Result | Meaning | Do |
 |---|---|---|
-| Listed under 2 or 5 (amateur, unfinished, not professional) | **Fail** | If the giveaway is a prop or decoration, the concept is dead: new idea. Otherwise one repair round |
-| Bottom third, not listed | **Fail** | One repair round with the "one change"; a second failure kills the concept |
-| Purpose guessed outside the category ("finance", "architecture", "no idea") | **Fail** | The mark has no visible reason. New concept; polishing cannot fix it |
-| Reads as a letter that is not the app's initial (a ring is an O, an arch an n, two pillars an II) | **Fail** | It is now another app's monogram. Dead concept, whatever its rank |
-| Middle or upper third, not listed, purpose in category | Pass | Note the weaknesses as the honest risks you tell the user |
+| Below any shelf control | **Fail** | Worse than the ordinary competitors. New concept or a real repair |
+| More than one place below the lowest pro control | **Fail** | One repair round with the "one change"; a second failure kills the concept |
+| Listed as amateur while no pro control is listed | **Fail** | Fix the stated giveaway; if it is a prop or the idea, new concept |
+| Listed as amateur together with a pro control | Noise | The reviewer is marking "unknown", not "amateur". Use the description, ignore the listing |
+| Confidently read as another category, or as a letter that is not the app's initial | **Fail** | Dead concept |
+| Above all shelf controls, level with the pro controls | Pass | Note the weaknesses as the honest risks you tell the user |
+| Pro controls rank below shelf controls | Unusable review | Re-run once with another seed; report it |
 
-Famous brands take the top places on a benchmark-only sheet regardless of craft, so the middle third is where a
-strong unknown icon lands. Requiring the upper half rejects everything; that is a broken gate, not a high bar.
-| Recognised as a famous brand | Too close to that brand | Change it; this is a legal and a design problem |
+Do not require the reviewer to guess the category from the mark: a ribbon N, a mountain and a cone do not say
+"video" either. Require only that it is not mistaken for something else.
 
 The reviewer's *description* is the most valuable part: it is what a stranger sees. If it describes a bow tie and you
 drew an M, believe the bow tie. Its *diagnosis* of weaknesses is usually right. Its *proposed fix* is one option;
@@ -97,7 +100,7 @@ Stop and present when, for at least two candidates built on different ideas:
 - the audit is free of FAILs and of unexplained WARNs;
 - on `home.png` you find each instantly on both wallpapers and at 29 px;
 - on `peers.png` you cannot name anything that marks it as a draft;
-- the blind review passes it (not flagged, not bottom third, purpose read inside the category).
+- the blind review passes it when read against the sheet's controls (§3).
 
 If no candidate meets this, do not present candidates. Say in the first sentence that nothing passed, show the best
 failure labelled as such with the reviewer's words, and propose new concepts or a human designer for the final art. An honest "this is the weak point" is worth more to the user

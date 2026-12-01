@@ -9,7 +9,8 @@ judgement tool of the skill: look at every one of them, every round.
   peers.png   each candidate at 200 px between the benchmark icons: is it as resolved as they are?
   shelf.png   App Store search results with the candidates among the direct competitors: would you tap it?
   home.png    Home Screen on a light and a dark wallpaper + the size ladder down to 29 px
-  blind-<name>.png   one per candidate: it alone, numbered and unlabelled among the benchmarks (+ key file),
+  blind-<name>.png   one per candidate: it alone, numbered and unlabelled among famous benchmarks, lesser-known professional icons
+                     and a few shelf icons as controls (+ key file),
                      for the blind review
 
 Options: --names "A" "B"   --refs extra.png ...   --only peers shelf home blind   --seed 7
@@ -237,14 +238,20 @@ def home_sheet(cands, apps, out_png, seed):
 
 def blind_sheet(cands, apps, out_png, seed, count=12):
     rng = random.Random(seed)
-    refs = [a for a in apps if a["group"] == "benchmark"]
+    # A sheet of famous brands plus one unknown icon always ranks the unknown one last (a real, well-made but
+    # lesser-known icon does too). So the sheet carries two kinds of control and the candidate is read against
+    # them, not against an absolute place: "pro" controls are the least-famous benchmarks, "shelf" controls are
+    # ordinary direct competitors.
+    refs = sorted((a for a in apps if a["group"] == "benchmark"), key=lambda a: -(a.get("ratings") or 0))
     rest = [a for a in apps if a["group"] in ("direct", "chart")]
     rng.shuffle(rest)
-    rng.shuffle(refs)
-    # The bar is the benchmark row. Weak shelf icons make "upper half" trivial, so they are used only as
-    # filler when fewer benchmarks were fetched than the sheet needs.
-    real = (refs + rest)[:max(0, count - len(cands))]
-    pool = [("candidate", c) for c in cands] + [("real", a) for a in real]
+    room = max(0, count - len(cands))
+    n_shelf = min(len(rest), 3 if room >= 9 else 2 if room >= 6 else 0)
+    n_pro = min(max(0, len(refs) - 3), 4 if room >= 10 else 3)
+    pros = refs[len(refs) - n_pro:] if n_pro else []
+    famous = refs[:len(refs) - n_pro][:max(0, room - n_shelf - n_pro)]
+    pool = ([("candidate", c) for c in cands] + [("famous", a) for a in famous] +
+            [("pro-control", a) for a in pros] + [("shelf-control", a) for a in rest[:n_shelf]])
     rng.shuffle(pool)
     cols = 4 if len(pool) <= 12 else 5
     size, step = 200, 232

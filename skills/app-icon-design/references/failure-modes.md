@@ -111,3 +111,10 @@ category's vocabulary (letter, play form, screen) is what the benchmarks use. *F
 
 **26. Finishing before asking.** Three polished rounds on directions the user would have vetoed in ten seconds.
 *Fix:* show the silhouette sheet and ask which directions to pursue before polishing.
+
+**27. One surface for every candidate.** All concepts rendered as metallic gold on black: the reviewer flags the
+surface as stock in every review and the round cannot tell a bad concept from a bad finish. *Fix:* vary the
+surface across candidates, include a flat version, and re-test a promising silhouette flat before killing it.
+
+**28. An uncalibrated gate.** A sheet with no controls fails everything, real professional icons included (or passes
+everything). *Fix:* read results against the pro and shelf controls in the key file.
