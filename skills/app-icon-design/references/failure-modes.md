@@ -86,3 +86,14 @@ smudge, not light.
 **20. Presenting variants as concepts.** Three colourways of one mark are one concept; shown together in a blind
 sheet they announce "work in progress" to the reviewer.
 *Fix:* concepts differ in idea. Variants come after a direction is chosen.
+
+**21. Initial fixation.** Every concept is the app's first letter in a different costume. *Fix:* at most one letter
+concept in the final three; source the rest from the name's meaning, the benefit, or a pure form.
+
+**22. Prop on a letter.** A film-strip M, a letter studded with marquee bulbs, a letter under a projector beam: a
+category cliché attached to a monogram to "say video". It reads as clip art at any level of polish. *Fix:* no
+category props; a cue may only be the mark's own geometry.
+
+**23. Passing a soft gate.** Ranking in the upper half of a sheet padded with weak shelf icons, or presenting work
+that failed because "three rounds are done". *Fix:* blind sheets hold benchmarks only; a fail is a fail, and failed
+work is never shown as an option.

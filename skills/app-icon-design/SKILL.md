@@ -42,8 +42,8 @@ which platforms, existing colours, and what the current icon is.
 Settle these before moving on, asking only what you could not find (one short message, or `AskUserQuestion`):
 
 - **What the app is in five words**, and the one feeling it should give.
-- **Equity**: what in the current icon do existing users recognise (a colour, a letter, an object)? A redesign keeps
-  one recognisable thread unless the user wants a clean break.
+- **Equity**: what in the current icon do existing users recognise? Usually it is the colour. An initial letter is
+  not equity unless the user says so: ask before treating it as fixed, and never let it decide the concepts.
 - **Platforms**: iOS only, or also tvOS (wide, layered), macOS, Android (adaptive)? This changes how the master is built.
 
 ### 2. Study the category
@@ -74,10 +74,21 @@ what icons look like is exactly what produces generic work.
 Read `references/icon-craft.md` (what separates a premium icon from a logo on a tile) and
 `references/failure-modes.md` (the specific ways AI-drawn icons go wrong; it is short and it will save a round).
 
-Write six to ten one-line concepts, each naming **subject, ground, material and the one ownable twist**. Spread them
-across different kinds of idea (letterform, object, metaphor, abstract), and discard any that describes a competitor
-equally well. Choose the three that are strongest and most different from each other. At least one must leave the
-shelf's dominant colour; where equity exists, at least one must keep it.
+Write eight to twelve one-line concepts, each naming **subject, ground, material and the one ownable twist**. Rules:
+
+- **At most a quarter may be based on the app's initial**, and at most one letter concept may reach the final three.
+  The initial is the first idea everyone has; a set of three letters is one concept shown three times.
+- Source the others from the name's meaning, the product's benefit, a signature shape in its UI, or a pure form.
+- **No category props.** Film strips, sprocket holes, marquee bulbs, projector beams, clapperboards, antennas, reels
+  and their equivalents in other categories are clip art. Attaching one to a letter or shape is decoration, not an
+  idea. A category cue is allowed only when it *is* the mark's geometry (a fold that points forward, a cut that makes
+  a screen proportion) and the mark is still complete with nothing added.
+- Discard any concept that describes a competitor equally well.
+
+**Silhouette round first.** Draw all surviving concepts as flat two-colour shapes (ground plus mark, no gradients,
+no shadows, ten minutes each) and put them on `peers.png` and `home.png`. Choose the three whose bare silhouette
+already holds its place beside the benchmarks and differ most from each other. A concept that needs its lighting to
+look good is not chosen. At least one must leave the shelf's dominant colour; where equity exists, one keeps it.
 
 ### 4. Build
 
@@ -127,10 +138,18 @@ Your own eye is biased toward your own intent. Before showing the user, get an i
   prompt in `references/review-loop.md` §3. It must not see your concepts' names, the key file or this conversation.
 - Without one: do the cold-read version in the same section.
 
-A candidate passes when the reviewer does not single it out as amateur and places it in the upper half. Fix what the
-review names (it is nearly always correct about weaknesses, even when its proposed fix is not), then re-run step 5.
+The blind sheet contains benchmarks only, so fetch at least ten. **This is a gate, not advice.** A candidate passes
+only when the reviewer (a) does not list it as amateur, unfinished or "not made by a professional design team" and
+(b) ranks it in the upper half. Anything else fails, however good the audit numbers are: the audit measures
+defects, not quality. A failed candidate gets one repair round; if it fails again the concept is dead and you go
+back to step 3 for a different idea, not a different finish. Fix what the review names (it is nearly always right
+about weaknesses, even when its proposed fix is not), then re-run step 5.
 
 ### 7. Show the user
+
+Only candidates that passed the gate are presented as candidates. If none passed, say so in the first sentence,
+show the best failure labelled as a failure with the reviewer's words, and propose the next move (new concepts, or
+a human designer for the final art). Never present failed work as options to choose from.
 
 Show the peer, shelf and home sheets, not isolated 1024 px renders, with one or two lines per concept (idea, why it
 fits this app and this shelf, one honest risk) and your recommendation. Include the category analysis in two or three
@@ -154,6 +173,9 @@ export** before handing over, and say plainly which variants you did not build.
 
 - **One subject, one idea.** A second object is a second icon. No scenes, no UI screenshots, no words (a wordmark only
   when the brand *is* the word and it is short, like the benchmarks that do it).
+- **Subtract.** For every element, ask whether the icon survives without it. If it does, remove it. The benchmarks
+  are one shape with one finish; repeated small parts (holes, dots, rays, stripes) are what make an icon look drawn
+  by a child.
 - **Mass before detail.** The mark fills roughly 55–80 % of the canvas and reads as a silhouette. Nothing thinner than
   2.5 % of the canvas.
 - **Light is designed, not sprinkled.** One light direction; ground, mark and shadow agree with it. A flat icon is a

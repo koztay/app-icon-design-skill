@@ -9,7 +9,7 @@ judgement tool of the skill: look at every one of them, every round.
   peers.png   each candidate at 200 px between the benchmark icons: is it as resolved as they are?
   shelf.png   App Store search results with the candidates among the direct competitors: would you tap it?
   home.png    Home Screen on a light and a dark wallpaper + the size ladder down to 29 px
-  blind-<name>.png   one per candidate: it alone, numbered and unlabelled among real icons (+ key file),
+  blind-<name>.png   one per candidate: it alone, numbered and unlabelled among the benchmarks (+ key file),
                      for the blind review
 
 Options: --names "A" "B"   --refs extra.png ...   --only peers shelf home blind   --seed 7
@@ -241,7 +241,9 @@ def blind_sheet(cands, apps, out_png, seed, count=12):
     rest = [a for a in apps if a["group"] in ("direct", "chart")]
     rng.shuffle(rest)
     rng.shuffle(refs)
-    real = (refs[:max(3, count // 2)] + rest)[:max(0, count - len(cands))]
+    # The bar is the benchmark row. Weak shelf icons make "upper half" trivial, so they are used only as
+    # filler when fewer benchmarks were fetched than the sheet needs.
+    real = (refs + rest)[:max(0, count - len(cands))]
     pool = [("candidate", c) for c in cands] + [("real", a) for a in real]
     rng.shuffle(pool)
     cols = 4 if len(pool) <= 12 else 5

@@ -40,7 +40,8 @@ Your judgement of your own icon is the least reliable input in the process. A re
 are yours corrects that at low cost.
 
 **Build the sheet.** `icon_lineup.py` writes one `blind-<candidate>.png` per candidate: that candidate mixed among
-real icons, numbered, unlabelled, with a matching key file. Review each candidate on its own sheet; several drafts of
+the benchmarks, numbered, unlabelled, with a matching key file. Fetch at least ten benchmarks so the sheet
+contains no weak shelf icons: beating those proves nothing. Review each candidate on its own sheet; several drafts of
 one idea on the same sheet give themselves away as drafts.
 
 **With a subagent tool** (Claude Code: the `Agent`/`Task` tool with a fresh general-purpose agent, not a fork). The
@@ -59,15 +60,17 @@ yours; do not let it read the key.
 >    see, what letter or object it reads as, what the app seems to be for, two concrete weaknesses, and the one
 >    change that would most improve it.
 > 4. On a phone Home Screen, which three would your eye go to first?
+> 5. Which numbers were most likely not made by a professional design team (clip-art props, decoration stuck onto
+>    a letter, repeated small parts, default-looking gradients)? Name them even if they are neatly drawn.
 > Be blunt; flattery is useless here.
 
 Run reviews for different candidates in parallel. Then open the key and read the result:
 
 | Result | Meaning | Do |
 |---|---|---|
-| Listed as amateur/unfinished | Not ready | Fix the stated giveaway; if it is the idea itself, replace the concept |
-| Lower half, not called amateur | Competent but weak | Apply the "one change" if you agree with the weakness |
-| Upper half | Ready to show | Note the weaknesses as the honest risks you tell the user |
+| Listed under 2 or 5 (amateur, unfinished, not professional) | **Fail** | If the giveaway is a prop or decoration, the concept is dead: new idea. Otherwise one repair round |
+| Lower half, not listed | **Fail** | One repair round with the "one change"; a second failure kills the concept |
+| Upper half, not listed | Pass | Note the weaknesses as the honest risks you tell the user |
 | Recognised as a famous brand | Too close to that brand | Change it; this is a legal and a design problem |
 
 The reviewer's *description* is the most valuable part: it is what a stranger sees. If it describes a bow tie and you
@@ -79,7 +82,8 @@ then open only the blind sheet and answer the four questions above in writing, f
 key. It is weaker than a separate reviewer, so apply it more strictly: any hesitation about your own tile counts as
 a finding.
 
-One review per round is enough. Do not keep re-running until a review is kind.
+One review per round is enough. Do not keep re-running until a review is kind, and do not argue with a fail: the
+gate exists because the audit and your own eye both pass work that a stranger sees as amateur.
 
 ## 4. When to stop
 
@@ -90,8 +94,8 @@ Stop and present when, for at least two candidates built on different ideas:
 - on `peers.png` you cannot name anything that marks it as a draft;
 - the blind review places it in the upper half and does not call it amateur.
 
-If you have run three rounds and no candidate meets this, present the best one with its sheets and the specific
-remaining problems, and say that it is not there yet. An honest "this is the weak point" is worth more to the user
+If no candidate meets this, do not present candidates. Say in the first sentence that nothing passed, show the best
+failure labelled as such with the reviewer's words, and propose new concepts or a human designer for the final art. An honest "this is the weak point" is worth more to the user
 than a confident icon that fails on their phone.
 
 ## 5. Presenting

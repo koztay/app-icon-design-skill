@@ -51,9 +51,11 @@ remove some.
 | **Abstract** (shape with no referent) | Strong colour and form can carry recognition | Looks like a generic gradient blob; says nothing |
 | **Hybrid** (letter that is also an object) | The two readings share geometry honestly | Forcing it: a letter that no longer reads, or an object that needs a caption |
 
-The strongest icons for small apps are usually hybrids or letterforms with a category cue built into the form, since
-an unknown app cannot rely on recognition. A blind reviewer's first complaint about a bare monogram is almost always
-"I cannot tell what this app does".
+Do not default to the initial. A letter is the weakest starting point for an unknown app: it carries no meaning, and
+the usual repair, attaching a category prop to it (a film-strip M, a letter studded with marquee bulbs, a letter
+under a projector beam), produces the most recognisable kind of amateur icon. None of the benchmarks explains its
+category with a prop. If a letter is used, its whole value must come from one form idea and the finish; if a
+category cue is wanted, it must be the geometry of the mark itself, with nothing attached.
 
 ## 4. Colour
 
@@ -107,12 +109,8 @@ identifiable. Therefore:
 - Look at the ladder on `home.png` every round. If the 29 px version is a blob, simplify the master; do not rely on
   a separate small version, since modern platforms take one image.
 
-## 8. A worked decision, briefly
+## 8. Subtraction
 
-For a media player with a Latin, Roman-sounding name and a gold-and-black product UI, the study showed a blue-purple shelf of
-televisions and benchmarks built from one mark on black. Decisions that followed: gold (unowned on the shelf, already
-the app's colour) on warm black (benchmark convention); a letterform, since the name is distinctive; facets as the
-single depth device, echoing carved Roman capitals and so the name's origin; mark width 66 %. The first blind review then
-objected that a bare gold M says nothing about video and recedes on a Home Screen. The next round rebuilt the M from
-two heavy wedges, the lit one shaped as a forward-pointing play form, and added a black-on-gold alternative that
-wins attention by colour. None of those moves came from taste: each answers something seen on a sheet.
+Top icons are the result of removing things. Count the separate shapes in the mark: Netflix has three, YouTube two,
+most benchmarks under five. If yours has twenty (rows of holes, dots, rays), the count itself is the problem. Take
+the element away, render again, and compare on the peer sheet; the simpler version almost always sits better.
