@@ -14,6 +14,9 @@ It is never printed. Only the prompt and the files passed with --ref leave this 
 Models (--model): gpt-image (GPT Image 2.6 Sunburst, default), nano-banana-pro, nano-banana-2-1,
 gpt-image-economy, seedream (5.5), ideogram (V3), or any raw kie.ai model string with --input-json.
 
+Cost: drafts are 1K at medium quality. Add --final only for the chosen icon (4K, high quality, several times the
+price). The credits used are printed and saved per run; report them to the user.
+
 Write the prompt as one or two short sentences describing a real physical object ("an origami letter M folded
 from amber paper, studio photo on a near-black backdrop"). The script appends only the framing (square, full-bleed,
 no text); pass --raw-prompt to send the prompt exactly as written.
@@ -43,7 +46,7 @@ SUFFIX = (
 )
 
 
-def model_request(model, prompt, refs, resolution):
+def model_request(model, prompt, refs, resolution, quality="medium"):
     """Map a short model name to (kie model string, input dict)."""
     if model == "nano-banana-pro":
         return "nano-banana-pro", {"prompt": prompt, "image_input": refs, "aspect_ratio": "1:1",
@@ -52,7 +55,7 @@ def model_request(model, prompt, refs, resolution):
         return "nano-banana-2-1", {"prompt": prompt, "image_input": refs, "aspect_ratio": "1:1",
                                    "resolution": resolution, "output_format": "png"}
     if model == "gpt-image":
-        body = {"prompt": prompt, "aspect_ratio": "1:1", "resolution": resolution, "quality": "high",
+        body = {"prompt": prompt, "aspect_ratio": "1:1", "resolution": resolution, "quality": quality,
                 "background": "opaque", "output_format": "png"}
         if refs:
             body["input_urls"] = refs
@@ -254,7 +257,9 @@ def main():
     ap.add_argument("--out", default="gen", help="output folder")
     ap.add_argument("--n", type=int, default=2, help="number of variants (one task each; default 2)")
     ap.add_argument("--model", default="gpt-image")
-    ap.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"])
+    ap.add_argument("--resolution", choices=["1K", "2K", "4K"], help="default 1K (drafts); --final sets 4K")
+    ap.add_argument("--final", action="store_true",
+                    help="production quality (4K, high). Costs several times a draft: use only for the chosen icon")
     ap.add_argument("--ref", nargs="*", default=[], help="local reference images (uploaded to kie.ai for 24 h)")
     ap.add_argument("--input-json", help="raw JSON merged into the model input (for other models or parameters)")
     ap.add_argument("--raw-prompt", action="store_true", help="do not append the icon requirements")
@@ -281,7 +286,8 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     refs = [upload(key, r) for r in args.ref]
-    model, body = model_request(args.model, full, refs, args.resolution)
+    resolution = args.resolution or ("4K" if args.final else "1K")
+    model, body = model_request(args.model, full, refs, resolution, "high" if args.final else "medium")
     if args.input_json:
         body.update(json.loads(args.input_json))
 
@@ -307,7 +313,7 @@ def main():
     with open(os.path.join(args.out, f"{args.name}.json"), "w", encoding="utf-8") as fh:
         json.dump({"model": model, "prompt": full, "tasks": tasks, "files": made, "credits": spent,
                    "references": [os.path.basename(r) for r in args.ref]}, fh, indent=1, ensure_ascii=False)
-    print(f"credits  {spent:g} used")
+    print(f"credits  {spent:g} used  (about ${spent * 0.005:.2f}; {spent / max(1, len(made)):g} per image)")
     print("next     open every image; run icon_audit.py and icon_lineup.py on them like any other candidate")
 
 

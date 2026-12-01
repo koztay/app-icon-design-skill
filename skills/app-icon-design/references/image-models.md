@@ -28,6 +28,13 @@ only when the user has already approved that exact shape.
 The category study comes first either way: prompts describe concepts with a reason, in the surface and colour the
 analysis calls for. "An app icon for a video app" gives the category average.
 
+## 1b. Cost
+
+Resolution and quality drive the price far more than the choice of provider. Exploration and refinement run as
+drafts (the default: 1K, medium quality); a 1K draft is already larger than any size it is judged at. Use `--final`
+(4K, high) once, for the icon the user chose. Before a run of more than ten images, generate one, read the
+"per image" figure the script prints, multiply, and tell the user the expected cost. Report the total afterwards.
+
 ## 2. Writing the prompt
 
 **Short, physical, and not about icons.** Describe a real object made of a real material, as if briefing a product
@@ -75,7 +82,7 @@ one-line correction, not by accepting them.
 ## 5. From raster to a production master
 
 A 1024 px opaque PNG is all the App Store and Xcode require for iOS, so a raster master is legitimate. Generate the
-final at `--resolution 4K` (or regenerate the chosen image as `--ref` at 4K) so every exported size is a downscale.
+final with `--final` (regenerate the chosen image as `--ref`) so every exported size is a downscale.
 `export_app_icons.py` accepts the PNG directly.
 
 What a flat raster does not give you, and how to get it:
