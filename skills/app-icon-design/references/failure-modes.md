@@ -102,6 +102,10 @@ work is never shown as an option.
 well-rendered shapes with no link to the app. *Fix:* every concept carries a one-sentence visible reason tied to
 the function or the name; the blind reviewer must guess the category from the mark.
 
+**24b. The wrong letter.** Simple closed forms read as letters: a ring is an O, an arch an n, a wave an N or S. On
+an app whose name starts with another letter that is a misprint. *Fix:* in the literal description step, write
+which letter the mark could be taken for; if it is not the initial, drop it.
+
 **25. Designing by prohibition.** A brief or a rule list made only of bans leaves nothing but the meaningless. The
 category's vocabulary (letter, play form, screen) is what the benchmarks use. *Fix:* use it with an ownable twist.
 

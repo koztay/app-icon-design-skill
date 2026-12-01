@@ -71,6 +71,7 @@ Run reviews for different candidates in parallel. Then open the key and read the
 | Listed under 2 or 5 (amateur, unfinished, not professional) | **Fail** | If the giveaway is a prop or decoration, the concept is dead: new idea. Otherwise one repair round |
 | Bottom third, not listed | **Fail** | One repair round with the "one change"; a second failure kills the concept |
 | Purpose guessed outside the category ("finance", "architecture", "no idea") | **Fail** | The mark has no visible reason. New concept; polishing cannot fix it |
+| Reads as a letter that is not the app's initial (a ring is an O, an arch an n, two pillars an II) | **Fail** | It is now another app's monogram. Dead concept, whatever its rank |
 | Middle or upper third, not listed, purpose in category | Pass | Note the weaknesses as the honest risks you tell the user |
 
 Famous brands take the top places on a benchmark-only sheet regardless of craft, so the middle third is where a

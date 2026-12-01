@@ -166,7 +166,7 @@ Your own eye is biased toward your own intent. Before showing the user, get an i
 The blind sheet contains benchmarks only, so fetch at least ten. **This is a gate, not advice.** A candidate passes
 only when the reviewer (a) does not list it as amateur, unfinished or "not made by a professional design team",
 (b) does not rank it in the bottom third, and (c) guesses a purpose inside the app's wider category from the mark
-alone. Reviewers rank famous brands first whatever they are told, so a place in the middle of that sheet is the
+alone, and (d) does not read the mark as a letter other than the app's initial (a ring is an O). Reviewers rank famous brands first whatever they are told, so a place in the middle of that sheet is the
 realistic ceiling for an unknown icon; do not demand more, and do not accept less. Failing (c) means the concept
 has no visible reason: that is a concept failure, not a finish failure. The audit measures defects, not quality. A failed candidate gets one repair round; if it fails again the concept is dead and you go
 back to step 3 for a different idea, not a different finish. Fix what the review names (it is nearly always right
