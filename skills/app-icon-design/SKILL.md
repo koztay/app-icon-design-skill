@@ -123,13 +123,14 @@ image-model exploration and let the same sheets and the same blind gate judge it
 
 ```bash
 python3 scripts/generate_concepts.py --out icon-work/gen --name <concept> --n 2 \
-    --prompt "<subject, ground, material, light, exact hex colours>" [--ref icon-work/current-icon.png]
+    --prompt "An origami letter M folded from amber paper, studio photo, near-black backdrop" [--model gpt-image]
 ```
 
 The key comes from `$KIE_API_KEY` or a `.env` file (`--env-file`). If it is not found, ask the user for it in one
 sentence; do not silently skip this step or switch to another service. Read `references/image-models.md` first: how
 to write the prompt, which model to use, how to pick, and how to turn a chosen raster into a production master.
-Use it for exploration by volume: eight to twelve different prompts, three or four variants each, no `--ref`, all
+Prompts are one or two short sentences describing a real object in a real material; long specifications produce
+clip art. Use it for exploration by volume: eight to twelve different prompts, three or four variants each, no `--ref`, all
 on one `explore.png` sheet (`icon_lineup.py --only explore`) that the user picks from by eye. Then refine the
 picks and carry them forward as candidates. Do not hand the model your own SVG silhouette to "finish": that
 returns the same weak shape with a stock bevel. The concept rules of step 3 apply unchanged.

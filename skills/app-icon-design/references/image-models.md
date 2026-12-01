@@ -30,30 +30,33 @@ analysis calls for. "An app icon for a video app" gives the category average.
 
 ## 2. Writing the prompt
 
-Name, in this order: **subject** (one object or form, described geometrically), **ground** (colour with hex, how the
-light falls on it), **material and finish** (matte enamel, brushed metal, frosted glass, folded paper), **light**
-(one direction), **palette** (hex values, "only these colours"), **what to leave out**.
+**Short, physical, and not about icons.** Describe a real object made of a real material, as if briefing a product
+photographer, in one or two sentences:
 
-> A single bold ribbon folded once into a forward-leaning chevron, seen straight on. Ground: warm near-black
-> #0E0B08 with a faint lighter pool at upper centre. Ribbon: satin gold, body #F2B93F, highlight #FFE9A8, the folded
-> part in shade #8F5E14. One soft contact shadow under the form. Only black and gold. No other objects.
+> An origami letter M folded from amber-yellow paper, studio photograph, on a near-black backdrop.
 
-Rules that prevent the usual failures:
+That is the whole prompt. A single sentence like this beats a paragraph of specifications, because the model then
+renders an object with real light, real texture and real construction logic (where the paper folds, where it casts
+shadow). The long form fails in a specific way: words such as "app icon", "logo", "vector", "flat", "clean",
+"minimal", lists of hex values and lists of prohibitions pull the result toward stock clip art.
 
-- One subject. If the sentence contains "and" between two objects, it is two icons.
-- Give hex colours; models drift toward orange-teal and purple-blue defaults.
-- Say what the form is *not* allowed to carry: no film strips, bulbs, antennas, sparkles, lens flares, stars.
-- Do not name other brands or apps in the prompt, and do not pass competitors' icons as `--ref`. That asks for a copy.
-- `--ref` is for the user's own material (the current icon, a sketch) or a generated image being refined.
-- Vary the surface across prompts: flat matte colour, soft volume, folded paper, glass. Do not let every prompt
-  default to metal on black.
-- The script appends the technical requirements (full-bleed square, no rounded corners, no text, no mockup).
+- Name a **craft or material** that implies its own form: origami, folded card, cast glass, turned wood, bent
+  steel strip, neon tube, moulded rubber, cut felt. The material is where the ownable twist comes from.
+- Name the **subject** plainly (a letter, a play triangle, a screen). One subject.
+- Name the **two colours** in words, plus at most one hex for the brand colour.
+- Leave framing to the script's short suffix. Do not add negative lists; if a result has a defect, regenerate.
+- Do not name other brands or pass competitors' icons as `--ref`. `--ref` is for the user's own material (the
+  current icon, a sketch, an image the user made elsewhere and likes) or a generated image being refined.
+- Vary material across prompts rather than adjectives.
+
+If the user shows an image they like from any other tool, that is the best reference there is: pass it with
+`--ref` and ask only for what must change (colour, backdrop, square framing).
 
 ## 3. Models
 
-`--model nano-banana-pro` (default) follows detailed prompts and references well. `gpt-image` is the alternative
-with the strongest prompt adherence and clean graphic output; `seedream` and `ideogram` are cheap ways to get more
-variety. If a result set is weak, change the concept or the prompt before changing the model.
+Run the same short prompts through **both** `--model gpt-image` and `--model nano-banana-pro`: they differ more
+than variants of one model do, and which one wins depends on the material. `seedream` and `ideogram` are cheap
+extra variety. If a result set is weak, shorten the prompt and change the material before anything else.
 
 ## 4. Choosing
 

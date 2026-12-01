@@ -118,3 +118,7 @@ surface across candidates, include a flat version, and re-test a promising silho
 
 **28. An uncalibrated gate.** A sheet with no controls fails everything, real professional icons included (or passes
 everything). *Fix:* read results against the pro and shelf controls in the key file.
+
+**29. Over-specified image prompts.** A paragraph of hex values, "vector", "clean", "app icon" and prohibitions
+yields flat stock shapes; one sentence naming a real material ("an origami M in amber paper") yields an object.
+*Fix:* short physical prompts; vary the material, not the adjectives.

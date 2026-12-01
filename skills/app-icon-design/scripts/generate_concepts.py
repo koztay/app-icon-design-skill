@@ -14,8 +14,9 @@ It is never printed. Only the prompt and the files passed with --ref leave this 
 Models (--model): nano-banana-pro (default), nano-banana-2-1, gpt-image (GPT Image 2.6 Sunburst),
 gpt-image-economy, seedream (5.5), ideogram (V3), or any raw kie.ai model string with --input-json.
 
-The script appends the technical requirements every icon needs (square, full-bleed, no rounded corners, no text)
-to the prompt; pass --raw-prompt to send the prompt exactly as written.
+Write the prompt as one or two short sentences describing a real physical object ("an origami letter M folded
+from amber paper, studio photo on a near-black backdrop"). The script appends only the framing (square, full-bleed,
+no text); pass --raw-prompt to send the prompt exactly as written.
 """
 import argparse
 import base64
@@ -34,14 +35,11 @@ import iconlib  # noqa: E402
 API = "https://api.kie.ai"
 UPLOAD_HOSTS = ["https://kieai.redpandaai.co", API]
 
+# Kept short on purpose: long lists of constraints and words like "vector", "clean", "app icon" push image
+# models toward flat clip art. The prompt itself should describe a real object; this only fixes the framing.
 SUFFIX = (
-    " Technical requirements: a single app icon artwork filling the entire square canvas edge to edge. "
-    "The background colour or gradient must reach all four edges and all four corners: no rounded corners, "
-    "no icon tile drawn inside the image, no border, no frame, no drop shadow around a tile, no device, "
-    "no mockup, no Home Screen. No text, no letters unless explicitly requested above, no watermark, "
-    "no signature. One centred subject occupying about two thirds of the width, with clear margin on all sides. "
-    "Crisp vector-like edges, clean simple shapes, studio lighting from above, as designed by a senior "
-    "brand designer for the App Store."
+    " Square image. The backdrop fills the whole frame to every edge: no rounded corners, no border, no text, "
+    "no watermark. The object is centred and fills about two thirds of the width."
 )
 
 
@@ -250,7 +248,7 @@ def normalise(raw, dest, size=1024):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--prompt", help="what to draw: subject, ground, material, light, colours (hex values help)")
+    ap.add_argument("--prompt", help="one or two short sentences: a real object, its material, the backdrop colour")
     ap.add_argument("--prompt-file", help="read the prompt from a file")
     ap.add_argument("--name", default="gen", help="base name of the output files")
     ap.add_argument("--out", default="gen", help="output folder")
