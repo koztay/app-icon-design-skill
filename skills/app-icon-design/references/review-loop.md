@@ -69,8 +69,12 @@ Run reviews for different candidates in parallel. Then open the key and read the
 | Result | Meaning | Do |
 |---|---|---|
 | Listed under 2 or 5 (amateur, unfinished, not professional) | **Fail** | If the giveaway is a prop or decoration, the concept is dead: new idea. Otherwise one repair round |
-| Lower half, not listed | **Fail** | One repair round with the "one change"; a second failure kills the concept |
-| Upper half, not listed | Pass | Note the weaknesses as the honest risks you tell the user |
+| Bottom third, not listed | **Fail** | One repair round with the "one change"; a second failure kills the concept |
+| Purpose guessed outside the category ("finance", "architecture", "no idea") | **Fail** | The mark has no visible reason. New concept; polishing cannot fix it |
+| Middle or upper third, not listed, purpose in category | Pass | Note the weaknesses as the honest risks you tell the user |
+
+Famous brands take the top places on a benchmark-only sheet regardless of craft, so the middle third is where a
+strong unknown icon lands. Requiring the upper half rejects everything; that is a broken gate, not a high bar.
 | Recognised as a famous brand | Too close to that brand | Change it; this is a legal and a design problem |
 
 The reviewer's *description* is the most valuable part: it is what a stranger sees. If it describes a bow tie and you
@@ -92,7 +96,7 @@ Stop and present when, for at least two candidates built on different ideas:
 - the audit is free of FAILs and of unexplained WARNs;
 - on `home.png` you find each instantly on both wallpapers and at 29 px;
 - on `peers.png` you cannot name anything that marks it as a draft;
-- the blind review places it in the upper half and does not call it amateur.
+- the blind review passes it (not flagged, not bottom third, purpose read inside the category).
 
 If no candidate meets this, do not present candidates. Say in the first sentence that nothing passed, show the best
 failure labelled as such with the reviewer's words, and propose new concepts or a human designer for the final art. An honest "this is the weak point" is worth more to the user

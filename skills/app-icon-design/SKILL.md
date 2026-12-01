@@ -78,7 +78,11 @@ Write eight to twelve one-line concepts, each naming **subject, ground, material
 
 - **At most a quarter may be based on the app's initial**, and at most one letter concept may reach the final three.
   The initial is the first idea everyone has; a set of three letters is one concept shown three times.
-- Source the others from the name's meaning, the product's benefit, a signature shape in its UI, or a pure form.
+- **Every concept needs a reason a stranger can see.** State it in one sentence that links the mark to what the app
+  does (for a player: a screen, a play form, light, channels) or to its name. A handsome shape with no link (an
+  arch, a pyramid, an animal, a ring) is rejected however well it renders; so is a link that needs explaining.
+  The category's own vocabulary is allowed and often right, since most benchmarks use it (a letter, a play form):
+  what is required is an ownable twist in the form, not avoidance.
 - **No category props.** Film strips, sprocket holes, marquee bulbs, projector beams, clapperboards, antennas, reels
   and their equivalents in other categories are clip art. Attaching one to a letter or shape is decoration, not an
   idea. A category cue is allowed only when it *is* the mark's geometry (a fold that points forward, a cut that makes
@@ -89,6 +93,10 @@ Write eight to twelve one-line concepts, each naming **subject, ground, material
 no shadows, ten minutes each) and put them on `peers.png` and `home.png`. Choose the three whose bare silhouette
 already holds its place beside the benchmarks and differ most from each other. A concept that needs its lighting to
 look good is not chosen. At least one must leave the shelf's dominant colour; where equity exists, one keeps it.
+
+**Then ask the user, before any polishing.** Show the silhouette sheet with the one-sentence reasons and ask which
+directions to pursue and which to drop. This costs them a minute and saves whole rounds spent finishing ideas they
+would never accept. Do not skip it because the brief says to work autonomously; ask once, then proceed.
 
 ### 4. Build
 
@@ -156,9 +164,11 @@ Your own eye is biased toward your own intent. Before showing the user, get an i
 - Without one: do the cold-read version in the same section.
 
 The blind sheet contains benchmarks only, so fetch at least ten. **This is a gate, not advice.** A candidate passes
-only when the reviewer (a) does not list it as amateur, unfinished or "not made by a professional design team" and
-(b) ranks it in the upper half. Anything else fails, however good the audit numbers are: the audit measures
-defects, not quality. A failed candidate gets one repair round; if it fails again the concept is dead and you go
+only when the reviewer (a) does not list it as amateur, unfinished or "not made by a professional design team",
+(b) does not rank it in the bottom third, and (c) guesses a purpose inside the app's wider category from the mark
+alone. Reviewers rank famous brands first whatever they are told, so a place in the middle of that sheet is the
+realistic ceiling for an unknown icon; do not demand more, and do not accept less. Failing (c) means the concept
+has no visible reason: that is a concept failure, not a finish failure. The audit measures defects, not quality. A failed candidate gets one repair round; if it fails again the concept is dead and you go
 back to step 3 for a different idea, not a different finish. Fix what the review names (it is nearly always right
 about weaknesses, even when its proposed fix is not), then re-run step 5.
 

@@ -97,3 +97,13 @@ category props; a cue may only be the mark's own geometry.
 **23. Passing a soft gate.** Ranking in the upper half of a sheet padded with weak shelf icons, or presenting work
 that failed because "three rounds are done". *Fix:* blind sheets hold benchmarks only; a fail is a fail, and failed
 work is never shown as an option.
+
+**24. Handsome and meaningless.** After being told "no letter, no props", producing arches, rings, pyramids, animals:
+well-rendered shapes with no link to the app. *Fix:* every concept carries a one-sentence visible reason tied to
+the function or the name; the blind reviewer must guess the category from the mark.
+
+**25. Designing by prohibition.** A brief or a rule list made only of bans leaves nothing but the meaningless. The
+category's vocabulary (letter, play form, screen) is what the benchmarks use. *Fix:* use it with an ownable twist.
+
+**26. Finishing before asking.** Three polished rounds on directions the user would have vetoed in ten seconds.
+*Fix:* show the silhouette sheet and ask which directions to pursue before polishing.
