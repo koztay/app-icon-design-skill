@@ -13,7 +13,7 @@ judgement tool of the skill: look at every one of them, every round.
                      and a few shelf icons as controls (+ key file),
                      for the blind review
 
-Options: --names "A" "B"   --refs extra.png ...   --only peers shelf home blind   --seed 7
+Options: --names "A" "B"   --refs extra.png ...   --only peers shelf home blind explore   --seed 7
          --subtitle "Watch live TV"   (text under the candidate's name on the shelf)
 
 Sheets are built as SVG and rendered with the same renderer as the icons, so no browser is needed.
@@ -271,6 +271,30 @@ def blind_sheet(cands, apps, out_png, seed, count=12):
     return out
 
 
+def explore_sheet(cands, apps, out_png):
+    """Many numbered candidates at Home Screen-ish size under one row of benchmarks, for picking by eye."""
+    cols, size, step = 8, 132, 156
+    sheet = Sheet(80 + cols * step - (step - size))
+    y = header(sheet, "Exploration", "Pick by eye. The top row is the level to reach; everything below is a draft.")
+    refs = sorted((a for a in apps if a["group"] == "benchmark"), key=lambda a: -(a.get("ratings") or 0))[:cols]
+    if refs:
+        y += 30
+        sheet.text("BENCHMARKS", 40, y, 13, "#666", 600)
+        y += 14
+        for i, a in enumerate(refs):
+            sheet.icon(a["path"], 40 + i * step, y, size)
+        y += size + 30
+    y += 16
+    sheet.text(f"CANDIDATES ({len(cands)})", 40, y, 13, "#666", 600)
+    y += 14
+    for i, c in enumerate(cands):
+        x, yy = 40 + (i % cols) * step, y + (i // cols) * (size + 44)
+        sheet.icon(c["path"], x, yy, size)
+        sheet.text(f"{i + 1}  {cut(c['name'], 14)}", x + size / 2, yy + size + 20, 12, "#222", 600, "middle")
+    rows = (len(cands) + cols - 1) // cols
+    return sheet.save(out_png, y + rows * (size + 44) + 20)
+
+
 # ----------------------------------------------------------------------------- cli
 
 def main():
@@ -279,7 +303,7 @@ def main():
     ap.add_argument("--names", nargs="*", default=[], help="display names for the candidates")
     ap.add_argument("--competitors", help="competitors.json written by fetch_store_icons.py")
     ap.add_argument("--refs", nargs="*", default=[], help="extra reference icon files (treated as benchmarks)")
-    ap.add_argument("--only", nargs="*", default=[], choices=["peers", "shelf", "home", "blind"])
+    ap.add_argument("--only", nargs="*", default=[], choices=["peers", "shelf", "home", "blind", "explore"])
     ap.add_argument("--subtitle", default="Your app subtitle", help="subtitle under candidates on the shelf")
     ap.add_argument("--seed", type=int, default=7, help="shuffle seed for home and blind sheets")
     ap.add_argument("--out-dir", default="lineup")
@@ -307,6 +331,8 @@ def main():
         made.append(shelf_sheet(cands, apps, os.path.join(args.out_dir, "shelf.png"), args.subtitle))
     if "home" in want:
         made.append(home_sheet(cands, apps, os.path.join(args.out_dir, "home.png"), args.seed))
+    if "explore" in want:
+        made.append(explore_sheet(cands, apps, os.path.join(args.out_dir, "explore.png")))
     if "blind" in want:
         # one sheet per candidate: several drafts on one sheet give themselves away as drafts
         for i, c in enumerate(cands):

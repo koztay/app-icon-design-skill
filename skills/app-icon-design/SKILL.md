@@ -118,8 +118,8 @@ depth with the recipes in `references/svg-materials.md`. Save every round under 
 ### 4b. Image-model candidates (when a kie.ai key is available)
 
 Code-drawn SVG is strong at simple graphic marks and weak at rich material, soft form and anything illustrated. An
-image model has the opposite profile. So unless the user declines, add **two image-model candidates** beside the
-three SVG ones, and let the same sheets and the same blind gate decide between them:
+image model has the opposite profile, and it can invent form, which code cannot. So unless the user declines, run an
+image-model exploration and let the same sheets and the same blind gate judge its best results beside the SVG ones:
 
 ```bash
 python3 scripts/generate_concepts.py --out icon-work/gen --name <concept> --n 2 \
@@ -129,8 +129,10 @@ python3 scripts/generate_concepts.py --out icon-work/gen --name <concept> --n 2 
 The key comes from `$KIE_API_KEY` or a `.env` file (`--env-file`). If it is not found, ask the user for it in one
 sentence; do not silently skip this step or switch to another service. Read `references/image-models.md` first: how
 to write the prompt, which model to use, how to pick, and how to turn a chosen raster into a production master.
-Generate two or three different concepts (two variants each), open every image, and carry the best two forward as
-candidates D and E. The concept rules of step 3 apply unchanged: no category props, at most one letter.
+Use it for exploration by volume: eight to twelve different prompts, three or four variants each, no `--ref`, all
+on one `explore.png` sheet (`icon_lineup.py --only explore`) that the user picks from by eye. Then refine the
+picks and carry them forward as candidates. Do not hand the model your own SVG silhouette to "finish": that
+returns the same weak shape with a stock bevel. The concept rules of step 3 apply unchanged.
 
 ### 5. Look, measure, compare (repeat until it holds up)
 

@@ -4,13 +4,29 @@ An image model draws what code-built SVG cannot: soft volume, convincing materia
 its own kind of failure (busy detail, fake depth everywhere, baked tile corners, near-copies of famous icons). Treat
 its output as candidates that face the same sheets and the same blind gate as everything else.
 
-## 1. When and how many
+## 1. Two ways to use it
 
-- Default: two image-model candidates next to three SVG candidates, labelled D and E.
-- Generate two or three *concepts*, two variants each (`--n 2`), then keep the best two images overall. That costs
-  four to six images; check `--credits` first if the user is cost-sensitive and say what was spent.
-- Do the category study and the silhouette round first. The prompt describes a concept you already chose; the model
-  is the renderer, not the art director. "An app icon for a video app" gives the category average.
+**Exploration by volume (default).** An image model is good at inventing form and bad at being told exactly what
+to draw. So let it originate: write eight to twelve different prompts (different subject, material and colour
+treatment each), generate three or four variants of each *without* `--ref`, and put all 30 to 40 results on one
+sheet for the user to pick from by eye:
+
+```bash
+python3 scripts/icon_lineup.py icon-work/gen/*.png --competitors icon-work/research/competitors.json \
+    --only explore --out-dir icon-work/gen/lineup
+```
+
+Show `explore.png` to the user and ask for the numbers worth pursuing. Volume plus a human eye is how these models
+give good results; two hand-picked candidates is not. Check `--credits` first and say what the run will cost.
+
+**Refinement.** For a picked image: regenerate with it as `--ref` and a one-line correction, in a few variants.
+
+**Do not feed your own SVG silhouette as `--ref` to get a "finished" version.** It ties the model to the weakest
+part of the pipeline (code-drawn geometry) and returns the same shape with a stock bevel. Use an SVG as reference
+only when the user has already approved that exact shape.
+
+The category study comes first either way: prompts describe concepts with a reason, in the surface and colour the
+analysis calls for. "An app icon for a video app" gives the category average.
 
 ## 2. Writing the prompt
 
@@ -28,9 +44,9 @@ Rules that prevent the usual failures:
 - Give hex colours; models drift toward orange-teal and purple-blue defaults.
 - Say what the form is *not* allowed to carry: no film strips, bulbs, antennas, sparkles, lens flares, stars.
 - Do not name other brands or apps in the prompt, and do not pass competitors' icons as `--ref`. That asks for a copy.
-- `--ref` is for the user's own material: the current icon (to keep a colour or a form), a sketch, or your own SVG
-  candidate ("re-render this exact shape as a physical object with ..."). The last use is the most reliable one: it
-  keeps a silhouette you already tested and lets the model add the finish.
+- `--ref` is for the user's own material (the current icon, a sketch) or a generated image being refined.
+- Vary the surface across prompts: flat matte colour, soft volume, folded paper, glass. Do not let every prompt
+  default to metal on black.
 - The script appends the technical requirements (full-bleed square, no rounded corners, no text, no mockup).
 
 ## 3. Models
