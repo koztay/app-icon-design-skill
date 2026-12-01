@@ -55,7 +55,9 @@ If the user shows an image they like from any other tool, that is the best refer
 ## 3. Models
 
 Run the same short prompts through **both** `--model gpt-image` and `--model nano-banana-pro`: they differ more
-than variants of one model do, and which one wins depends on the material. `seedream` and `ideogram` are cheap
+than variants of one model do, and which one wins depends on the material. In practice `gpt-image` (the default)
+tends to fill the frame with one bold object on a plain backdrop, which is what an icon needs; `nano-banana-pro`
+tends to photograph a smaller object in a scene with a floor and falloff, which then needs reframing. `seedream` and `ideogram` are cheap
 extra variety. If a result set is weak, shorten the prompt and change the material before anything else.
 
 ## 4. Choosing

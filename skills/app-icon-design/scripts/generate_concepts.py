@@ -11,7 +11,7 @@ icon_lineup.py, plus <name>.json with the prompt, model, task ids and credits us
 The key is read from $KIE_API_KEY, from --env-file, or from a .env file in the current folder or its parents.
 It is never printed. Only the prompt and the files passed with --ref leave this machine.
 
-Models (--model): nano-banana-pro (default), nano-banana-2-1, gpt-image (GPT Image 2.6 Sunburst),
+Models (--model): gpt-image (GPT Image 2.6 Sunburst, default), nano-banana-pro, nano-banana-2-1,
 gpt-image-economy, seedream (5.5), ideogram (V3), or any raw kie.ai model string with --input-json.
 
 Write the prompt as one or two short sentences describing a real physical object ("an origami letter M folded
@@ -253,7 +253,7 @@ def main():
     ap.add_argument("--name", default="gen", help="base name of the output files")
     ap.add_argument("--out", default="gen", help="output folder")
     ap.add_argument("--n", type=int, default=2, help="number of variants (one task each; default 2)")
-    ap.add_argument("--model", default="nano-banana-pro")
+    ap.add_argument("--model", default="gpt-image")
     ap.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"])
     ap.add_argument("--ref", nargs="*", default=[], help="local reference images (uploaded to kie.ai for 24 h)")
     ap.add_argument("--input-json", help="raw JSON merged into the model input (for other models or parameters)")
