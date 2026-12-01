@@ -1,0 +1,25 @@
+{
+  "skill_name": "app-icon-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a new App Store icon for my app. The Xcode project is in ./MyPlayer. It's an IPTV player for iPhone and Apple TV; the current icon looks dated. I want it at the level of the big streaming apps.",
+      "expected_output": "Runs app_scan on the project and looks at the current icon and screenshots; fetches real shelf and benchmark icons and writes a one-page category analysis with concrete observations; builds three concepts that differ in idea as layered 1024 SVGs with deliberate light; runs icon_audit and icon_lineup and opens the sheets each round (at least two rounds); obtains a blind review per candidate; presents peer/shelf/home sheets with an idea line, fit, risk and recommendation; stops for the user's choice before exporting.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here is my app icon (icon.png). It's a budgeting app. Why does it look amateur next to Revolut and Wise, and what would you change?",
+      "expected_output": "Fetches the named benchmarks and direct competitors, places the icon on peer, shelf and home sheets, audits it, and gives a critique tied to what is visible on the sheets (scale, contrast, mud, detail at 60 pt, shelf colour), followed by a prioritised change list. Does not judge from the 1024 image alone.",
+      "files": [
+        "icon.png"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We picked concept B. Give me everything I need for Xcode (iOS and tvOS) and Android.",
+      "expected_output": "Runs export_app_icons with ios, tvos and android; checks the tvOS wide preview and a small export by eye; delivers the appiconset, image stacks and adaptive icon files with short installation notes; states which variants (dark, tinted, Top Shelf, Icon Composer) were not built.",
+      "files": []
+    }
+  ]
+}
