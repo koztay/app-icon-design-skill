@@ -107,6 +107,23 @@ Compute geometry rather than eyeballing it: for anything with facets, repeated a
 small script that emits the SVG from parameters, so a refinement is a number change and not a redraw. Build light and
 depth with the recipes in `references/svg-materials.md`. Save every round under a new name (`r1/`, `r2/`…).
 
+### 4b. Image-model candidates (when a kie.ai key is available)
+
+Code-drawn SVG is strong at simple graphic marks and weak at rich material, soft form and anything illustrated. An
+image model has the opposite profile. So unless the user declines, add **two image-model candidates** beside the
+three SVG ones, and let the same sheets and the same blind gate decide between them:
+
+```bash
+python3 scripts/generate_concepts.py --out icon-work/gen --name <concept> --n 2 \
+    --prompt "<subject, ground, material, light, exact hex colours>" [--ref icon-work/current-icon.png]
+```
+
+The key comes from `$KIE_API_KEY` or a `.env` file (`--env-file`). If it is not found, ask the user for it in one
+sentence; do not silently skip this step or switch to another service. Read `references/image-models.md` first: how
+to write the prompt, which model to use, how to pick, and how to turn a chosen raster into a production master.
+Generate two or three different concepts (two variants each), open every image, and carry the best two forward as
+candidates D and E. The concept rules of step 3 apply unchanged: no category props, at most one letter.
+
 ### 5. Look, measure, compare (repeat until it holds up)
 
 ```bash
@@ -164,6 +181,9 @@ Refine the chosen direction once more against the sheets, then:
 python3 scripts/export_app_icons.py final/icon.svg --platforms ios tvos android macos web --out final/export
 ```
 
+A raster master (`final/icon.png`, 2048 px or larger) is accepted too; see `references/image-models.md` §5 for
+getting layers out of it.
+
 This writes the opaque 1024 px App Store icon, `AppIcon.appiconset`, layered tvOS image stacks, Android adaptive
 icons, the macOS set and web icons. Platform rules, dark and tinted variants, Liquid Glass / Icon Composer and what
 needs the user's hands in Xcode are in `references/platforms.md`. **Look at the tvOS wide preview and one small
@@ -191,9 +211,10 @@ export** before handing over, and say plainly which variants you did not build.
 - Say what you did not do: no render, no blind review, no network research. Never describe a sheet you did not open.
 - Trademark clearance is not something this skill can give; recommend a search before launch for letterform marks.
 - Fetched icons are their owners' trademarks: study material only, never shipped or redistributed.
-- SVG built in code has a ceiling. It reaches the clean, graphic, lit style of most top icons; it does not produce
-  illustrated or photoreal icons (detailed mascots, painted scenes). If the category's standard is illustrated, say so
-  and propose a graphic direction or a human illustrator for the final art.
+- SVG built in code has a ceiling. It reaches the clean, graphic, lit style of many top icons; it does not produce
+  illustrated or photoreal icons. Image-model candidates (step 4b) cover that side; say which candidates are which.
+- An image-model result is a raster: no layers for tvOS parallax or Icon Composer until it is rebuilt or separated,
+  and its originality cannot be guaranteed. Check the look-alike warning and tell the user both things.
 
 ## Reference map
 
@@ -204,5 +225,6 @@ export** before handing over, and say plainly which variants you did not build.
 | `references/failure-modes.md` | Before building and before every review: the recurring mistakes and their fixes |
 | `references/svg-materials.md` | Step 4: tested SVG recipes for grounds, facets, folds, shadows, glows, glass, highlights |
 | `references/review-loop.md` | Step 5–6: how to look, the round structure, the blind-review prompt, when to stop |
+| `references/image-models.md` | Step 4b: prompts for image models, choosing results, raster-to-vector, what a raster master cannot do |
 | `references/platforms.md` | Step 1 and 8: iOS, iPadOS, tvOS, macOS, watchOS, visionOS, Android, web; layers, variants, export |
 | `templates/category-analysis.md` | Skeleton for the analysis file |

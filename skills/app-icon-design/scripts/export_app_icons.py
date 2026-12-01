@@ -89,6 +89,20 @@ def framed(svg_path, out_path, width, height, scale, mode="contain", extra_defs=
     return out_path
 
 
+def wrap_raster(path, out_svg):
+    """Embed a raster master (PNG, or anything sips can convert) in a 1024 SVG so the same pipeline applies."""
+    import base64
+    if not path.lower().endswith(".png"):
+        path = iconlib.convert_to_png(path)
+    with open(path, "rb") as fh:
+        b64 = base64.b64encode(fh.read()).decode()
+    with open(out_svg, "w", encoding="utf-8") as fh:
+        fh.write('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+                 'viewBox="0 0 1024 1024"><image width="1024" height="1024" preserveAspectRatio="xMidYMid slice" '
+                 f'href="data:image/png;base64,{b64}" xlink:href="data:image/png;base64,{b64}"/></svg>')
+    return out_svg
+
+
 def png(svg_path, out_path, width, height=None, opaque=False):
     iconlib.render_svg(svg_path, out_path, width, height or width)
     if opaque:
@@ -244,7 +258,7 @@ def export_web(args, out, tmp):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("master", help="approved icon master (.svg, 1024 square, full bleed)")
+    ap.add_argument("master", help="approved icon master (.svg preferred; a square .png also works, without layers)")
     ap.add_argument("--platforms", nargs="+", default=["ios"],
                     choices=["ios", "macos", "tvos", "android", "web", "layers"])
     ap.add_argument("--dark", help="iOS dark-appearance variant (.svg; transparent ground allowed)")
@@ -258,6 +272,13 @@ def main():
 
     import tempfile
     tmp = tempfile.mkdtemp(prefix="icon-export-")
+    for attr in ("master", "dark", "tinted", "tinted_glyph"):
+        path = getattr(args, attr)
+        if path and not path.lower().endswith(".svg"):
+            setattr(args, attr, wrap_raster(path, os.path.join(tmp, attr + ".svg")))
+            if attr == "master":
+                print("note     raster master: no separate layers, so tvOS gets a single-layer stack. "
+                      "Supply at least 2048 px for crisp large sizes.")
     layers = split_layers(args.master, os.path.join(args.out, "layers"))
     if "layers" in args.platforms or layers:
         for name, path in layers.items():
